@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -16,26 +19,31 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-function MatchScoreMockup() {
+function MatchScoreMockup({ animateIn }: { animateIn: boolean }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-6 shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
+    <div
+      className={`hero-enter hero-enter-card relative max-w-[380px] rounded-[20px] bg-white p-7 ${
+        animateIn ? "animate-in" : ""
+      }`}
+      style={{ boxShadow: "var(--shadow-float)" }}
+    >
       <div className="flex items-start gap-4">
         <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f0ede8] text-[14px] font-semibold text-[#111]"
           aria-hidden
         >
           MC
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-lg font-semibold text-ink">Maya Chen</p>
+          <p className="font-sans text-base font-semibold text-[#111]">Maya Chen</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span className="rounded-md border border-line bg-canvas px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
+            <span className="rounded-full bg-[#f3f3f1] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-[#444]">
               SaaS · B2B
             </span>
-            <span className="inline-flex items-center gap-1 text-[13px] text-muted">
-              <InstagramIcon className="text-muted" />
+            <span className="inline-flex items-center gap-1 text-[13px] text-[#666]">
+              <InstagramIcon className="text-[#666]" />
               <span className="tabular-nums">128K</span>
-              <span className="text-label">followers</span>
+              <span className="text-[#9a9a9a]">followers</span>
             </span>
           </div>
         </div>
@@ -43,36 +51,28 @@ function MatchScoreMockup() {
 
       <div className="mt-6">
         <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-          <span className="text-muted">Audience match</span>
-          <span className="font-semibold tabular-nums text-accent">94%</span>
+          <span className="text-[#666]">Audience match</span>
+          <span className="font-medium tabular-nums text-[#c84b1f]">94%</span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-canvas">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-[#f0f0ed]">
           <div
-            className="h-full rounded-full bg-accent"
-            style={{ width: "94%" }}
+            className="h-1 rounded-full bg-[#c84b1f] transition-[width] duration-[1200ms] ease-out"
+            style={{ width: animateIn ? "94%" : "0%" }}
           />
         </div>
       </div>
 
       <div className="mt-6">
         <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-          <span className="text-muted">Reliability</span>
-          <span className="font-semibold tabular-nums text-ink">9.2 / 10</span>
+          <span className="text-[#666]">Reliability</span>
+          <span className="font-medium tabular-nums text-[#111]">9.2 / 10</span>
         </div>
         <div className="flex gap-1" role="presentation" aria-hidden>
-          {[0, 1, 2, 3, 4].map((i) => (
+          {Array.from({ length: 10 }).map((_, i) => (
             <div
               key={i}
-              className="h-2 min-w-0 flex-1 overflow-hidden rounded-sm bg-canvas"
-            >
-              <div
-                className="h-full rounded-sm bg-accent"
-                style={{
-                  width:
-                    i < 4 ? "100%" : i === 4 ? "92%" : "0%",
-                }}
-              />
-            </div>
+              className={`h-2 w-2 shrink-0 rounded-full ${i < 9 ? "bg-[#c84b1f]" : "bg-[#e0e0e0]"}`}
+            />
           ))}
         </div>
       </div>
@@ -81,40 +81,73 @@ function MatchScoreMockup() {
 }
 
 export function HeroSection() {
+  const [animateIn, setAnimateIn] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setAnimateIn(true), 80);
+    return () => window.clearTimeout(id);
+  }, []);
+
   return (
-    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-5 lg:gap-16">
-      <div className="order-1 lg:col-span-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-label">
+    <div className="grid min-h-[780px] grid-cols-1 items-center gap-12 lg:min-h-[max(780px,calc(100vh-var(--navbar-height)))] lg:grid-cols-2 lg:gap-16">
+      <div className="order-1">
+        <span
+          className={`hero-label hero-enter hero-enter-label mb-5 block text-[11px] font-medium uppercase tracking-[0.12em] text-[#888] ${
+            animateIn ? "animate-in" : ""
+          }`}
+        >
           Influencer intelligence platform
-        </p>
-        <h1 className="mt-4 max-w-[20ch] font-display text-[36px] font-bold leading-[1.1] tracking-tight text-ink sm:max-w-none lg:text-[clamp(2.75rem,4.5vw,4rem)]">
-          Find creators whose
-          <br />
-          audience is your customer.
+        </span>
+        <h1
+          className={`hero-enter hero-enter-headline mb-6 max-w-[20ch] font-display text-[var(--text-hero)] font-bold leading-[1.05] tracking-[-0.03em] text-[#111] sm:max-w-none ${
+            animateIn ? "animate-in" : ""
+          }`}
+        >
+          Find creators whose audience is your customer.
         </h1>
-        <p className="mt-5 max-w-[480px] text-[18px] leading-relaxed text-muted">
-          Audience-buyer matching, verified reliability scores, and built-in escrow
-          — in one workspace.
+        <p
+          className={`hero-enter hero-enter-sub mb-10 max-w-[420px] text-[17px] leading-[1.65] text-[#666] ${
+            animateIn ? "animate-in" : ""
+          }`}
+        >
+          Audience-buyer matching, verified reliability scores, and built-in escrow — in one
+          workspace.
         </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div
+          className={`hero-enter hero-enter-cta flex flex-col gap-3 sm:flex-row sm:items-center ${
+            animateIn ? "animate-in" : ""
+          }`}
+        >
           <Link
             href="/auth/signup"
-            className="inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 text-[15px] font-semibold text-white transition hover:bg-accent-hover"
+            className="btn inline-flex items-center justify-center rounded-full border-none bg-[#c84b1f] px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(200,75,31,0.35)]"
           >
             Apply as brand
           </Link>
           <Link
             href="/auth/signup"
-            className="inline-flex items-center justify-center rounded-md border border-line bg-transparent px-6 py-3 text-[15px] font-semibold text-ink transition hover:bg-canvas"
+            className="btn inline-flex items-center justify-center rounded-full border-[1.5px] border-[#ddd] bg-transparent px-7 py-3.5 text-[14px] font-medium text-[#333] transition-colors duration-200 sm:ml-3 hover:border-[#999] hover:text-[#111]"
           >
             Join as creator
           </Link>
         </div>
       </div>
 
-      <div className="order-2 lg:col-span-2">
-        <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-          <MatchScoreMockup />
+      <div className="relative order-2 flex min-h-[320px] justify-center lg:min-h-0 lg:justify-end">
+        <span
+          className="hero-float-badge hero-float-badge-delayed absolute left-0 top-6 z-20 rounded-full bg-[#111] px-3.5 py-2 text-[12px] font-medium text-white sm:left-2"
+          aria-hidden
+        >
+          @maya.chen
+        </span>
+        <span
+          className="hero-float-badge hero-float-badge-delayed-2 absolute bottom-8 right-0 z-20 rounded-full bg-[#111] px-3.5 py-2 text-[12px] font-medium text-white sm:bottom-6 sm:right-2"
+          aria-hidden
+        >
+          94% Match ✓
+        </span>
+        <div className="hero-float relative z-10 w-full max-w-[380px]">
+          <MatchScoreMockup animateIn={animateIn} />
         </div>
       </div>
     </div>

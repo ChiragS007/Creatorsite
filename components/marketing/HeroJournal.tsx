@@ -5,35 +5,43 @@ import Link from "next/link";
 import type { HeroJournalItem } from "./heroJournalItems";
 import { DEFAULT_HERO_JOURNAL } from "./heroJournalItems";
 
-const staggerClass = {
-  none: "",
-  mid: "md:mt-16 lg:mt-20",
-  subtle: "md:mt-8 lg:mt-10",
-} as const;
-
-function JournalImageTile({ item }: { item: HeroJournalItem }) {
+function JournalCard({
+  item,
+  index,
+  className = "",
+}: {
+  item: HeroJournalItem;
+  index: number;
+  className?: string;
+}) {
   return (
-    <div
-      className={`overflow-hidden rounded-[2.5rem] border border-line bg-[#1A1A18] shadow-[0_2px_40px_rgba(0,0,0,0.06)] sm:rounded-[2.75rem] ${staggerClass[item.stagger]}`}
+    <article
+      data-animate
+      data-delay={String((index + 1) * 0.1)}
+      className={`journal-card group cursor-pointer rounded-token-lg bg-white shadow-card transition-[transform,box-shadow] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:scale-[1.01] hover:shadow-card-hover ${className}`}
     >
-      <div className="relative aspect-[9/16] w-full max-h-[min(70vh,40rem)]">
+      <div
+        className="relative w-full overflow-hidden"
+        style={{ height: item.imageHeightPx }}
+      >
         <Image
           src={item.src}
           alt={`${item.category}: ${item.title}`}
           fill
-          className="object-cover"
+          loading="lazy"
+          className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
       </div>
-      <div className="bg-canvas px-5 py-6 sm:px-6 sm:py-7">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-accent">
+      <div className="p-6">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
           {item.category}
         </p>
-        <h3 className="mt-2 text-[17px] font-medium leading-snug tracking-tight text-ink">
+        <h3 className="mb-0 text-lg font-semibold leading-[1.3] tracking-[-0.01em] text-[#111]">
           {item.title}
         </h3>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -45,35 +53,38 @@ export function HeroJournal({ items = DEFAULT_HERO_JOURNAL }: HeroJournalProps) 
   const tiles = items.length > 0 ? items : DEFAULT_HERO_JOURNAL;
 
   return (
-    <div className="overflow-hidden rounded-[2.5rem] border border-line bg-canvas shadow-card sm:rounded-[3rem]">
-      <div className="flex flex-col gap-12 px-6 py-12 sm:gap-14 sm:px-10 sm:py-16 lg:gap-16 lg:px-14 lg:py-20">
-        <header
-          id="journal"
-          className="flex scroll-mt-28 flex-col gap-8 md:flex-row md:items-start md:justify-between"
-        >
-          <div className="max-w-2xl">
-            <h2 className="font-serif text-[28px] font-medium italic leading-[1.08] tracking-tight text-ink md:text-[clamp(2.5rem,6vw,3.75rem)]">
-              The Journal
-            </h2>
-            <p className="mt-4 text-[10px] font-normal uppercase tracking-[0.12em] text-label">
-              Reflections on influence &amp; aesthetics
-            </p>
-          </div>
-          <Link
-            href="#journal"
-            className="shrink-0 self-start text-[12px] font-semibold uppercase tracking-[0.08em] text-label transition hover:text-ink md:pt-2"
-          >
-            View archives
-          </Link>
-        </header>
-
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
-          {tiles.map((item) => (
-            <article key={item.title} className="min-w-0">
-              <JournalImageTile item={item} />
-            </article>
-          ))}
+    <div className="w-full">
+      <header
+        id="journal"
+        data-animate
+        data-delay="0"
+        className="mb-14 flex scroll-mt-28 flex-col items-start justify-between gap-8 md:flex-row md:items-end"
+      >
+        <div className="max-w-3xl">
+          <p className="mb-3 text-[11px] uppercase tracking-[0.12em] text-[#888]">
+            The Journal
+          </p>
+          <h2 className="font-display text-[clamp(32px,4vw,52px)] font-normal italic leading-[1.1] tracking-[-0.028em] text-[#111]">
+            Reflections on Influence &amp; Aesthetics
+          </h2>
         </div>
+        <Link
+          href="#journal"
+          className="shrink-0 text-[11px] uppercase tracking-[0.1em] text-[#888] no-underline transition-colors hover:text-[#111]"
+        >
+          View archives →
+        </Link>
+      </header>
+
+      <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-3 md:gap-6">
+        {tiles.map((item, index) => (
+          <JournalCard
+            key={item.title}
+            item={item}
+            index={index}
+            className={index === 1 ? "md:-mt-10" : ""}
+          />
+        ))}
       </div>
     </div>
   );

@@ -3,14 +3,61 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #f2f0eb;
-  --color-surface: #ffffff;
-  --color-text-primary: #0f0f0d;
-  --color-text-secondary: #6b6a65;
-  --color-text-tertiary: #a8a79f;
-  --color-accent: #d64a1a;
-  --color-accent-hover: #b83e14;
-  --color-border: rgba(0, 0, 0, 0.08);
+  /* Background & surface */
+  --bg-primary: #f8f8f6;
+  --bg-surface: #ffffff;
+  --bg-inverse: #0f0f0f;
+  --bg-accent: #1a1a1a;
+
+  /* Color system */
+  --color-primary: #c84b1f;
+  --color-primary-hover: #a83a12;
+  --color-text: #111111;
+  --color-text-muted: #6b6b6b;
+  --color-text-light: #9a9a9a;
+  --color-border: #e8e8e6;
+  --color-border-dark: #2a2a2a;
+
+  /* Typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: 3.75rem;
+  --text-hero: clamp(48px, 6vw, 82px);
+
+  /* Spacing */
+  --space-section: 120px;
+  --space-inner: 64px;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 20px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 30px 80px rgba(0, 0, 0, 0.14);
+
+  /** Fixed marketing navbar — offset so content doesn’t sit under the bar */
+  --navbar-height: 88px;
+
+  /**
+   * Legacy aliases — existing Tailwind color keys map here so components
+   * keep working without edits while using the new palette.
+   */
+  --color-bg: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-text-primary: var(--color-text);
+  --color-text-secondary: var(--color-text-muted);
+  --color-text-tertiary: var(--color-text-light);
+  --color-accent: var(--color-primary);
+  --color-accent-hover: var(--color-primary-hover);
 }
 
 html {
@@ -18,26 +65,219 @@ html {
 }
 
 body {
-  color: var(--color-text-primary);
-  background-color: var(--color-bg);
+  color: var(--color-text);
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 @layer base {
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+    outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent);
     outline-offset: 2px;
+  }
+
+  button,
+  .btn {
+    position: relative;
+    overflow: hidden;
   }
 }
 
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+  66% {
+    transform: translateY(-4px) rotate(-0.3deg);
+  }
+}
+
+@layer components {
+  .hero-enter {
+    opacity: 0;
+    transform: translateY(24px);
+    transition-property: opacity, transform;
+    transition-duration: 0.7s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-enter.hero-enter-label {
+    transform: translateY(16px);
+    transition-duration: 0.65s;
+  }
+
+  .hero-enter.hero-enter-card {
+    opacity: 0;
+    transform: translate(30px, 24px);
+    transition-duration: 0.8s;
+  }
+
+  .hero-enter.animate-in {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  .hero-enter.animate-in.hero-enter-card {
+    transform: translate(0, 0);
+  }
+
+  .hero-enter.hero-enter-label.animate-in {
+    transition-delay: 0.1s;
+  }
+
+  .hero-enter.hero-enter-headline.animate-in {
+    transition-delay: 0.2s;
+    transition-duration: 0.7s;
+  }
+
+  .hero-enter.hero-enter-sub.animate-in {
+    transition-delay: 0.35s;
+    transition-duration: 0.65s;
+  }
+
+  .hero-enter.hero-enter-cta.animate-in {
+    transition-delay: 0.5s;
+    transition-duration: 0.65s;
+  }
+
+  .hero-enter.hero-enter-card.animate-in {
+    transition-delay: 0.4s;
+    transition-duration: 0.8s;
+  }
+
+  .hero-float {
+    animation: hero-float 5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-float-badge {
+    animation: hero-float 4s ease-in-out infinite;
+  }
+
+  .hero-float-badge-delayed {
+    animation-delay: 0.5s;
+  }
+
+  .hero-float-badge-delayed-2 {
+    animation-delay: 1.2s;
+  }
+
+  /** Dark CTA closing block — subtle brand glow */
+  .cta-closing {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-closing::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(200, 75, 31, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .marquee-strip {
+    overflow: hidden;
+    border-top: 1px solid #eeeeec;
+    border-bottom: 1px solid #eeeeec;
+    padding: 18px 0;
+    margin: 80px 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 40px;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-track span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .marquee-track .dot {
+    color: var(--color-primary);
+  }
+}
+
+/** Scroll-in animation (IntersectionObserver adds .is-visible) */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-animate="from-left"] {
+  transform: translateX(-32px);
+}
+
+[data-animate="from-right"] {
+  transform: translateX(32px);
+}
+
+[data-animate="scale-in"] {
+  transform: scale(0.95);
+}
+
+[data-animate="fade"] {
+  transform: none;
+}
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @layer utilities {
-  /** Landing sections: 96px vertical rhythm + 1100px content + 40px gutters */
+  /** Landing sections: 120px vertical rhythm + 1200px content + 48px gutters */
   .section-y {
-    @apply py-24;
+    @apply py-[120px];
   }
 
   .section-content {
-    @apply mx-auto w-full max-w-section px-10;
+    @apply mx-auto w-full max-w-section px-12;
+  }
+
+  .section-content p {
+    line-height: 1.65;
+  }
+
+  .section-content .faq-accordion p {
+    line-height: 1.7;
   }
 
   .text-balance {
@@ -45,17 +285,23 @@ body {
   }
 
   .bg-dot-grid {
-    background-color: var(--color-bg);
-    background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-color: var(--bg-primary);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-text) 8%, transparent) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
   /** Frosted panel on top of photography / color blocks */
   .glass-frost {
-    @apply border border-white/25 bg-white/15 shadow-lg backdrop-blur-xl;
+    border: 1px solid color-mix(in srgb, var(--bg-surface) 25%, transparent);
+    background-color: color-mix(in srgb, var(--bg-surface) 15%, transparent);
+    box-shadow: var(--shadow-float);
+    backdrop-filter: blur(24px);
   }
 
   .glass-panel {
-    @apply border border-line bg-white/95 shadow-soft backdrop-blur-sm;
+    border: 1px solid var(--color-border);
+    background-color: color-mix(in srgb, var(--bg-surface) 95%, transparent);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(4px);
   }
 }
